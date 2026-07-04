@@ -1,29 +1,20 @@
 <!DOCTYPE html>
-<!--
-  Deimos Tech — Web Track Entry-Level Task
-  Fix the small UI bugs below so this component matches design_spec_profile_card.png
 
-  KNOWN ISSUES TO FIND & FIX (don't remove this list until you're done — use it as a checklist):
-  1. Card is not centered on the page.
-  2. Avatar circle is not actually a circle (border-radius is wrong).
-  3. Name and role text are left-aligned instead of centered.
-  4. Divider line is missing / not visible.
-  5. Button color does not match the spec (#533483).
-  6. Button has no hover state (spec expects a slightly darker shade on hover).
-  7. Spacing between elements is inconsistent (not on a 4px rhythm).
-  8. Card border-radius is too small compared to spec (16px expected).
--->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Profile Card — Starter (has bugs)</title>
+<title>Profile Card — Fixed</title>
 <style>
   body {
     font-family: Arial, sans-serif;
     background: #f5f6f8;
     margin: 0;
-    padding: 40px;
-    /* BUG: card is not centered - missing flex/justify-content on body */
+    padding: 0;
+    /* FIX 1: Centering the card on the page */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
   }
 
   .card {
@@ -31,44 +22,49 @@
     height: 320px;
     background: #ffffff;
     border: 2px solid #dfe1e6;
-    border-radius: 6px; /* BUG: should be 16px per spec */
+    /* FIX 8: Border-radius increased to 16px per spec */
+    border-radius: 16px;
     padding: 24px;
     box-sizing: border-box;
-    text-align: left; /* BUG: should be centered */
+    /* FIX 3: Text centered */
+    text-align: center;
   }
 
   .avatar {
     width: 90px;
     height: 90px;
     background: #0f3460;
-    border-radius: 8px; /* BUG: should be 50% to make it a circle */
+    /* FIX 2: Border-radius set to 50% for a circle */
+    border-radius: 50%;
     color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: bold;
     font-size: 22px;
-    margin: 0 auto 10px auto;
+    margin: 0 auto 16px auto; /* Adjusted to 16px for 4px rhythm */
   }
 
   .name {
     font-size: 22px;
     font-weight: bold;
     color: #1a1a2e;
-    margin: 4px 0; /* BUG: inconsistent spacing, not 4px rhythm */
+    /* FIX 7: Spacing adjusted to 4px rhythm */
+    margin: 4px 0;
   }
 
   .role {
     font-size: 15px;
     color: #6e6e78;
-    margin: 0 0 12px 0;
+    /* FIX 7: Spacing adjusted to 4px rhythm */
+    margin: 4px 0 12px 0;
   }
 
-  /* BUG: divider class exists but is never applied in the HTML below */
   .divider {
     border: none;
     border-top: 1px solid #dfe1e6;
-    margin: 24px 0;
+    /* FIX 7: Spacing adjusted to 4px rhythm */
+    margin: 16px 0;
   }
 
   .btn {
@@ -77,14 +73,20 @@
     height: 44px;
     line-height: 44px;
     text-align: center;
-    background: #7a5fb0; /* BUG: wrong shade, spec wants #533483 */
+    /* FIX 5: Updated to exact spec shade */
+    background: #533483;
     color: #fff;
     border: none;
     border-radius: 8px;
     font-size: 15px;
-    margin: 20px auto 0 auto;
+    margin: 16px auto 0 auto; /* FIX 7: Adjusted to 16px for 4px rhythm */
     cursor: pointer;
-    /* BUG: no :hover state defined below */
+    transition: background 0.3s ease;
+  }
+
+  /* FIX 6: Added hover state with a darker shade */
+  .btn:hover {
+    background: #3e2763;
   }
 </style>
 </head>
@@ -94,7 +96,8 @@
     <div class="avatar">AK</div>
     <div class="name">Ayesha Khan</div>
     <div class="role">Product Designer</div>
-    <!-- BUG: divider is missing here, should be <hr class="divider"> -->
+    <!-- FIX 4: Added the missing divider line -->
+    <hr class="divider">
     <button class="btn">View Profile</button>
   </div>
 
